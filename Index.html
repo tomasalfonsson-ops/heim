@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Húsrýni - Faglegar ástandsskoðanir og úttektir</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1920x1080/6366f1/e0e7ff?text=Falleg+fasteign');
+            background-size: cover;
+            background-position: center;
+        }
+        .section-title {
+            border-bottom: 3px solid #4f46e5;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+        .gallery-img {
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Haus (Header) og Valmynd (Navigation) -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <!-- Einfalt SVG lógó til að byrja með -->
+                <svg class="h-8 w-8 text-indigo-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" fill="#4f46e5"/>
+                  <path d="M12 4.168L19.824 8.653V15.653L12 20.138L4.176 15.653V8.653L12 4.168Z" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="text-xl font-bold text-gray-800">Húsrýni</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#thjonusta" class="text-gray-600 hover:text-indigo-600">Þjónusta</a>
+                <a href="#afhverju" class="text-gray-600 hover:text-indigo-600">Verðmæti úttektar</a>
+                <a href="#verdskra" class="text-gray-600 hover:text-indigo-600">Verðskrá</a>
+                <a href="#myndasafn" class="text-gray-600 hover:text-indigo-600">Myndasafn</a>
+                <a href="#samband" class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition">Verkbeiðni</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-800 focus:outline-none">
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Farsíma valmynd -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#thjonusta" class="block py-2 text-gray-600 hover:text-indigo-600">Þjónusta</a>
+            <a href="#afhverju" class="block py-2 text-gray-600 hover:text-indigo-600">Verðmæti úttektar</a>
+            <a href="#verdskra" class="block py-2 text-gray-600 hover:text-indigo-600">Verðskrá</a>
+            <a href="#myndasafn" class="block py-2 text-gray-600 hover:text-indigo-600">Myndasafn</a>
+            <a href="#samband" class="block mt-2 bg-indigo-600 text-white text-center px-4 py-2 rounded-md hover:bg-indigo-700 transition">Verkbeiðni</a>
+        </div>
+    </header>
+
+    <!-- Kynning (Hero Section) -->
+    <section class="hero-bg text-white">
+        <div class="container mx-auto px-6 py-24 md:py-32 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4">Öruggari fasteignaviðskipti</h1>
+            <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto">Við bjóðum faglega ástandsskoðun og gerum ítarlegar ástandsskýrslur fyrir kaupendur og seljendur fasteigna.</p>
+            <a href="#samband" class="bg-white text-indigo-600 font-bold px-8 py-3 rounded-md hover:bg-gray-200 transition text-lg">Pantaðu skoðun í dag</a>
+        </div>
+    </section>
+
+    <!-- Þjónusta (Services Section) -->
+    <section id="thjonusta" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 section-title">Okkar þjónusta</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-lg transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="flex items-center justify-center h-16 w-16 bg-indigo-100 rounded-full mb-6">
+                        <svg class="h-8 w-8 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Ástandsskoðun fyrir sölu</h3>
+                    <p class="text-gray-600">Ítarleg úttekt á ástandi eignarinnar þar sem farið er yfir alla helstu byggingarhluta. Skýrslan gefur skýra mynd af ástandi og hugsanlegum göllum og er unnin að danskri fyrirmynd.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="flex items-center justify-center h-16 w-16 bg-indigo-100 rounded-full mb-6">
+                        <svg class="h-8 w-8 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.623 0-1.602-.39-3.123-1.098-4.51M9 12.75l2.25 2.25 4.5-4.5m-1.5-3.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.623 0-1.602-.39-3.123-1.098-4.51" /></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Lekaleit á þökum</h3>
+                    <p class="text-gray-600">Við bjóðum upp á sérhæfða lekaleit á flötum PVC þökum með hátæknibúnaði (Buckleys Dry Roof Pro2). Aðferðin finnur jafnvel minnstu göt og tryggir þéttleika þaksins.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="flex items-center justify-center h-16 w-16 bg-indigo-100 rounded-full mb-6">
+                        <svg class="h-8 w-8 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0-1.423-.474Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214C14.252 5.564 13.17 6.166 12.27 7.06M15.362 5.214A3.375 3.375 0 0 0 16.5 3.375c1.063 0 2.038.44 2.744 1.152.673.673 1.098 1.583 1.152 2.744A3.375 3.375 0 0 0 18.375 9.75c0 1.063-.44 2.038-1.152 2.744-.673.673-1.583 1.098-2.744 1.152A3.375 3.375 0 0 0 12.75 15c-1.063 0-2.038-.44-2.744-1.152A3.375 3.375 0 0 0 8.25 11.25c0-1.063.44-2.038 1.152-2.744.673-.673 1.583-1.098 2.744-1.152A3.375 3.375 0 0 0 15.362 5.214Z" /></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Mygluskoðun</h3>
+                    <p class="text-gray-600">Fagleg skoðun til að kanna hvort mygla sé til staðar í húsnæði. Við metum aðstæður, tökum sýni ef þörf krefur og veitum ráðgjöf um næstu skref.</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg transform hover:-translate-y-2 transition-transform duration-300">
+                    <div class="flex items-center justify-center h-16 w-16 bg-indigo-100 rounded-full mb-6">
+                        <svg class="h-8 w-8 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75h.008v.008h-.008v-.008Zm0-3h.008v.008h-.008v-.008Zm0-3h.008v.008h-.008V9.75Zm-3 6h.008v.008h-.008v-.008Zm-3 0h.008v.008h-.008v-.008Zm-3 0h.008v.008h-.008v-.008Z" /></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Viðhaldsskoðun</h3>
+                    <p class="text-gray-600">Fyrir fasteignaeigendur sem vilja fá yfirsýn yfir ástand eignar sinnar og viðhaldsþörf til langs tíma. Við gerum úttekt og setjum fram skýrslu sem hjálpar þér að forgangsraða og skipuleggja framkvæmdir.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verðmæti faglegrar úttektar -->
+    <section id="afhverju" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 section-title">Verðmæti faglegrar úttektar</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+                <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold mb-4 text-indigo-700">Fyrir seljanda</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start"><svg class="h-6 w-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">Aukið traust:</strong> Skýrslan sýnir fram á gagnsæi og heiðarleika sem eykur traust mögulegra kaupenda.</span></li>
+                        <li class="flex items-start"><svg class="h-6 w-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">Færri ágreiningsmál:</strong> Með því að upplýsa um ástand eignarinnar fyrirfram minnka líkur á ágreiningi og málaferlum eftir sölu.</span></li>
+                        <li class="flex items-start"><svg class="h-6 w-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">Betri samningsstaða:</strong> Þú hefur fulla vitneskju um eignina þína og getur verðlagt hana á raunhæfan hátt.</span></li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold mb-4 text-indigo-700">Fyrir kaupanda</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start"><svg class="h-6 w-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">Upplýst ákvörðun:</strong> Þú færð skýra og faglega mynd af ástandi eignarinnar áður en þú tekur eina stærstu fjárhagslegu ákvörðun lífs þíns.</span></li>
+                        <li class="flex items-start"><svg class="h-6 w-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">Engar óvæntar uppákomur:</strong> Skýrslan dregur fram falda galla og gefur þér möguleika á að meta framtíðarviðhald og kostnað.</span></li>
+                        <li class="flex items-start"><svg class="h-6 w-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">Sálarró:</strong> Að vita nákvæmlega í hvaða ástandi eignin er veitir ómetanlegan hugarró.</span></li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                    <h3 class="text-2xl font-bold mb-4 text-indigo-700">Fyrir leigjendur</h3>
+                    <ul class="space-y-3 text-gray-600">
+                        <li class="flex items-start"><svg class="h-6 w-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">Sönnunargögn:</strong> Fáðu hlutlausa og faglega úttekt á ástandi eignarinnar áður en þú flytur inn til að verja þig gagnvart einkaaðilum sem leigja út.</span></li>
+                        <li class="flex items-start"><svg class="h-6 w-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">Skýr yfirsýn:</strong> Fáðu skýra mynd af raunverulegu ástandi eignarinnar og forðastu óvænt vandamál eða kostnaðarþátt við úttekt á ástandi við frágang.</span></li>
+                        <li class="flex items-start"><svg class="h-6 w-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong class="font-semibold">Aukin öryggiskennd:</strong> Að hafa faglega skýrslu í höndunum veitir öryggi og hugarró allan leigutímann.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verðskrá -->
+    <section id="verdskra" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 section-title">Verðskrá</h2>
+            <p class="text-center max-w-3xl mx-auto mb-12 text-gray-600">Öll verð eru með VSK. Akstur er ekki innifalinn í verði. Akstur yfir 50 km frá Selfossi bætist við skv. gjaldskrá, 150 kr/km.</p>
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white border-2 border-indigo-200 rounded-lg p-8 text-center shadow-lg flex flex-col">
+                        <h3 class="text-2xl font-bold mb-2">0 - 100 m²</h3>
+                        <p class="text-gray-500 mb-6">Lítil eign</p>
+                        <p class="text-4xl lg:text-5xl font-bold mb-6">124.500 <span class="text-lg font-normal">kr.</span></p>
+                        <ul class="text-left space-y-2 mb-8 flex-grow">
+                          <li class="flex items-center"><svg class="h-5 w-5 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Ítarleg ástandsskýrsla</li>
+                          <li class="flex items-center"><svg class="h-5 w-5 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Munnleg yfirferð</li>
+                          <li class="flex items-center"><svg class="h-5 w-5 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Ljósmyndir af göllum</li>
+                        </ul>
+                        <a href="#samband" data-service="Ástandsskoðun: 0 - 100 m²" class="price-btn mt-auto bg-indigo-600 text-white font-bold w-full py-3 rounded-md hover:bg-indigo-700 transition">Velja</a>
+                    </div>
+                    <div class="bg-white border-2 border-indigo-600 rounded-lg p-8 text-center shadow-xl flex flex-col relative">
+                       <div class="absolute top-0 -translate-y-1/2 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-sm font-bold px-4 py-1 rounded-full">VINSÆLAST</div>
+                        <h3 class="text-2xl font-bold mb-2">101 - 200 m²</h3>
+                        <p class="text-gray-500 mb-6">Meðalstór eign</p>
+                        <p class="text-4xl lg:text-5xl font-bold mb-6">174.500 <span class="text-lg font-normal">kr.</span></p>
+                        <ul class="text-left space-y-2 mb-8 flex-grow">
+                          <li class="flex items-center"><svg class="h-5 w-5 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Ítarleg ástandsskýrsla</li>
+                          <li class="flex items-center"><svg class="h-5 w-5 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Munnleg yfirferð</li>
+                          <li class="flex items-center"><svg class="h-5 w-5 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Ljósmyndir af göllum</li>
+                        </ul>
+                        <a href="#samband" data-service="Ástandsskoðun: 101 - 200 m²" class="price-btn mt-auto bg-indigo-600 text-white font-bold w-full py-3 rounded-md hover:bg-indigo-700 transition">Velja</a>
+                    </div>
+                    <div class="bg-white border-2 border-indigo-200 rounded-lg p-8 text-center shadow-lg flex flex-col">
+                        <h3 class="text-2xl font-bold mb-2">201 - 300 m²</h3>
+                        <p class="text-gray-500 mb-6">Stór eign</p>
+                        <p class="text-4xl lg:text-5xl font-bold mb-6">224.500 <span class="text-lg font-normal">kr.</span></p>
+                        <ul class="text-left space-y-2 mb-8 flex-grow">
+                          <li class="flex items-center"><svg class="h-5 w-5 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Ítarleg ástandsskýrsla</li>
+                          <li class="flex items-center"><svg class="h-5 w-5 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Munnleg yfirferð</li>
+                          <li class="flex items-center"><svg class="h-5 w-5 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>Ljósmyndir af göllum</li>
+                        </ul>
+                        <a href="#samband" data-service="Ástandsskoðun: 201 - 300 m²" class="price-btn mt-auto bg-indigo-600 text-white font-bold w-full py-3 rounded-md hover:bg-indigo-700 transition">Velja</a>
+                    </div>
+                </div>
+                <div class="mt-8 bg-white border-2 border-gray-300 rounded-lg p-8 text-center shadow-lg flex flex-col md:flex-row md:items-center md:justify-between">
+                    <div class="md:text-left">
+                      <h3 class="text-2xl font-bold mb-2">Sérverkefni og stærri eignir</h3>
+                      <p class="text-gray-500">Íbúðarhúsnæði yfir 300m², fjölbýli, fyrirtæki og aðrar eignir.</p>
+                    </div>
+                    <a href="#samband" data-service="Tilboðsbeiðni: Yfir 300m² / sérverkefni" class="price-btn mt-6 md:mt-0 md:ml-6 bg-gray-600 text-white font-bold py-3 px-8 rounded-md hover:bg-gray-700 transition whitespace-nowrap">Hafa samband vegna tilboðs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Myndasafn (Gallery) -->
+    <section id="myndasafn" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 section-title">Myndasafn úr skoðunum</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Mynd 1: Raki í kjallara -->
+                <div class="group relative overflow-hidden rounded-lg shadow-md">
+                    <img src="https://placehold.co/400x300/fecaca/991b1b?text=Raki+%C3%AD+kjallara" alt="Mynd af rakaskemmdum í kjallara" class="gallery-img w-full transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity p-4">
+                        <p class="text-white text-base text-center leading-snug">Raki í kjallara getur leitt til myglu og skemmdra byggingarefna, sem hefur neikvæð áhrif á heilsu íbúa og verðmæti eignarinnar.</p>
+                    </div>
+                </div>
+                <!-- Mynd 2: Sprunginn múr -->
+                <div class="group relative overflow-hidden rounded-lg shadow-md">
+                    <img src="https://placehold.co/400x300/fed7aa/9a3412?text=Sprunginn+m%C3%BAr" alt="Mynd af sprungnum múr á útvegg" class="gallery-img w-full transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity p-4">
+                        <p class="text-white text-base text-center leading-snug">Sprungur í múr geta leyft vatni að leka inn og valdið skemmdum á burðarvirki, einangrun og öðrum byggingarhlutum.</p>
+                    </div>
+                </div>
+                <!-- Mynd 3: Lekaleit á þaki -->
+                <div class="group relative overflow-hidden rounded-lg shadow-md">
+                    <img src="uploaded:20230211_141439.jpg-e2e33ad8-629c-485c-93aa-363f2918caed" alt="Mynd af leka í þaki. Vatn hefur komist inn og er byrjað að koma vatn i undirklæðningu" class="gallery-img w-full transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity p-4">
+                        <p class="text-white text-base text-center leading-snug">Vatnsleki frá þaki getur valdið miklum skemmdum á undirklæðningu og einangrun, sem getur leitt til myglu og dregið úr verðmæti húsnæðis.</p>
+                    </div>
+                </div>
+                <!-- Mynd 4: Raki frá þakrennu -->
+                <div class="group relative overflow-hidden rounded-lg shadow-md">
+                    <img src="uploaded:20230211_133345.jpg-ae9cdb74-70a1-4b85-b254-60cca8b946b9" alt="Mynd af viðhaldsskoðun, þar sem vatn frá þakrennu er að komast í gegn og er veggur að skemmast. þetta hefur afleiðingu á að raki sé að koma inn í húsið" class="gallery-img w-full transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity p-4">
+                        <p class="text-white text-base text-center leading-snug">Leki frá þakrennu getur valdið rakaskemmdum á vegg, sem getur leitt til myglu og skemmdra byggingarefna. Mikilvægt er að greina þetta snemma.</p>
+                    </div>
+                </div>
+                <!-- Mynd 5: Mygluskoðun -->
+                <div class="group relative overflow-hidden rounded-lg shadow-md">
+                    <img src="https://placehold.co/400x300/f5d0fe/86198f?text=Myglusko%C3%B0un" alt="Mynd af mygluskoðun" class="gallery-img w-full transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity p-4">
+                        <p class="text-white text-base text-center leading-snug">Myglumyndun er heilsuspillandi og dregur úr verðmæti húsnæðis. Með faglega mygluskoðun er hægt að greina vandamálið og finna lausnir.</p>
+                    </div>
+                </div>
+                <!-- Mynd 6: Viðhaldsskoðun -->
+                <div class="group relative overflow-hidden rounded-lg shadow-md">
+                    <img src="https://placehold.co/400x300/cffafe/134e4a?text=Raki+%C3%AD+g%C3%B3lfi" alt="Mynd af rakamælingu í gólfi" class="gallery-img w-full transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity p-4">
+                        <p class="text-white text-base text-center leading-snug">Raki í gólfi getur verið vísbending um skemmdir eða leka undir gólfi. Faglærð úttekt kemur í veg fyrir frekari skemmdir.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verkbeiðni og samband -->
+    <section id="samband" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 section-title">Senda inn verkbeiðni</h2>
+            <div class="max-w-4xl mx-auto flex flex-col md:flex-row gap-12">
+                <div class="w-full md:w-2/3 bg-white p-8 rounded-lg shadow-md">
+                    <form id="contact-form" name="verkbeidni" data-netlify="true">
+                        <input type="hidden" name="form-name" value="verkbeidni" />
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                            <div><label for="name" class="block text-gray-700 font-medium mb-2">Nafn *</label><input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" required></div>
+                            <div><label for="email" class="block text-gray-700 font-medium mb-2">Netfang *</label><input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" required></div>
+                            <div><label for="phone" class="block text-gray-700 font-medium mb-2">Símanúmer *</label><input type="tel" id="phone" name="phone" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" required></div>
+                            <div><label for="kt" class="block text-gray-700 font-medium mb-2">Kennitala greiðanda *</label><input type="text" id="kt" name="kt" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" required></div>
+                            <div class="sm:col-span-2">
+                              <label for="service" class="block text-gray-700 font-medium mb-2">Ósk um þjónustu *</label>
+                                <select id="service" name="service" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                                    <option value="">Veldu þjónustu...</option>
+                                    <option value="Ástandsskoðun: 0 - 100 m²">Ástandsskoðun: 0 - 100 m²</option>
+                                    <option value="Ástandsskoðun: 101 - 200 m²">Ástandsskoðun: 101 - 200 m²</option>
+                                    <option value="Ástandsskoðun: 201 - 300 m²">Ástandsskoðun: 201 - 300 m²</option>
+                                    <option value="Tilboðsbeiðni: Yfir 300m² / sérverkefni">Tilboðsbeiðni: Yfir 300m² / sérverkefni</option>
+                                    <option value="Lekaleit á þaki">Lekaleit á þaki</option>
+                                    <option value="Mygluskoðun">Mygluskoðun</option>
+                                    <option value="Viðhaldsskoðun">Viðhaldsskoðun</option>
+                                    <option value="Önnur fyrirspurn">Önnur fyrirspurn</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-gray-700 font-medium mb-2">Ég er: *</label>
+                                <div class="flex items-center space-x-6 mt-2">
+                                    <label class="flex items-center"><input type="radio" name="client_type" value="Kaupandi" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500" required><span class="ml-2 text-sm text-gray-600">Kaupandi</span></label>
+                                    <label class="flex items-center"><input type="radio" name="client_type" value="Seljandi" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500" required><span class="ml-2 text-sm text-gray-600">Seljandi</span></label>
+                                    <label class="flex items-center"><input type="radio" name="client_type" value="Annað" class="h-4 w-4 text-indigo-600 border-gray-300 focus:ring-indigo-500" required><span class="ml-2 text-sm text-gray-600">Annað</span></label>
+                                </div>
+                                <div id="other-client-type-wrapper" class="mt-4 hidden">
+                                    <label for="other_client_type" class="block text-gray-700 font-medium mb-2">Vinsamlegast skilgreindu:</label>
+                                    <input type="text" id="other_client_type" name="other_client_type" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-6"><label for="address" class="block text-gray-700 font-medium mb-2">Heimilisfang eignar</label><input type="text" id="address" name="address" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"></div>
+                        <div class="mb-6"><label for="message" class="block text-gray-700 font-medium mb-2">Skilaboð</label><textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea></div>
+                        <div class="mb-6"><label class="flex items-center"><input type="checkbox" id="terms" name="terms" class="h-4 w-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500" required><span class="ml-2 text-sm text-gray-600">Ég hef lesið og samþykki <a href="#" id="terms-link" class="text-indigo-600 hover:underline">skilmála</a> Húsrýni.</span></label></div>
+                        <div><button type="submit" class="w-full bg-indigo-600 text-white font-bold py-3 px-6 rounded-md hover:bg-indigo-700 transition">Senda verkbeiðni</button></div>
+                    </form>
+                    <div id="form-feedback" class="mt-4 text-center"></div>
+                </div>
+                
+                <div class="w-full md:w-1/3 space-y-8">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Hafðu samband</h3>
+                        <p class="text-gray-600 mb-6">Þú getur líka haft samband beint í síma eða sent okkur tölvupóst.</p>
+                        <div class="space-y-4">
+                            <div class="flex items-center"><svg class="h-6 w-6 text-indigo-600 mr-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" /></svg><a href="tel:5551234" class="text-gray-800 hover:text-indigo-600">555-1234</a></div>
+                            <div class="flex items-center"><svg class="h-6 w-6 text-indigo-600 mr-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" /></svg><a href="mailto:hafdu@husryni.is" class="text-gray-800 hover:text-indigo-600">hafdu@husryni.is</a></div>
+                            <div class="flex items-start"><svg class="h-6 w-6 text-indigo-600 mr-4 mt-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg><span class="text-gray-800">Húsrýni ehf.<br>Kennitala: 123456-7890<br>Dæmagata 1, 800 Selfoss</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fótur (Footer) -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-4"><a href="#" id="footer-terms-link" class="text-gray-300 hover:text-white hover:underline">Viðskiptaskilmálar</a></div>
+            <p>&copy; 2025 Húsrýni ehf. Allur réttur áskilinn.</p>
+            <p class="text-sm text-gray-400 mt-2">Faglegar ástandsskýrslur fyrir öruggari fasteignaviðskipti.</p>
+        </div>
+    </footer>
+    
+    <!-- Modal fyrir skilmála -->
+    <div id="terms-modal" class="hidden modal-overlay">
+        <div class="modal-content">
+            <h3 class="text-2xl font-bold mb-4">Viðskiptaskilmálar</h3>
+            <div id="terms-text" class="text-gray-700 text-sm overflow-y-auto max-h-96 pr-4">
+                <p><strong>1. Markmið og umfang skoðunar</strong></p>
+                <p>Eftirfarandi skilmálar gilda fyrir alla þjónustu sem Húsrýni ehf. veitir. Með því að panta þjónustu samþykkir verkkaupi skilmála þessa.</p>
+                <p>Markmið með ástandsskoðun Húsrýni er að veita viðskiptavinum hlutlausa og faglega mynd af ástandi fasteignar á skoðunardegi. Skoðun er sjónræn úttekt þar sem almennt ástand helstu byggingarhluta er metið. Rakamælingar eru framkvæmdar með viðurkenndum snertimælum til að kanna vísbendingar um raka. Skoðun er ekki tæmandi rannsókn á öllum mögulegum göllum og byggir á aðgengilegum upplýsingum og sýnilegum þáttum á skoðunartíma.</p>
+                <p><strong>2. Framkvæmd skoðunar</strong></p>
+                <p>Aðgengi: Verkkaupi tryggir fullt og óhindrað aðgengi skoðunarmanns að öllum rýmum eignarinnar.</p>
+                <p>Sjónræn úttekt: Eignin er skoðuð að utan og innan. Að utan eru einungis svæði skoðuð sem eru aðgengileg frá jörðu eða með hefðbundnum stiga (allt að 3 metra hæð). Ekki er farið upp á þök nema sérstaklega sé samið um það og aðstæður leyfi.</p>
+                <p>Fyrirvarar: Ekki er skoðað inn í lokaða byggingarhluta (t.d. undir gólfefnum, inn í veggi, á bakvið innréttingar, baðkör eða sturtubotna) án þess að raska yfirborði. Raf-, neysluvatns- og fráveitulagnir eru ekki skoðaðar af sérfræðingum á þeim sviðum nema slíkt sé sérpantað. Skoðun tekur ekki til lausamuna.</p>
+                <p>Rakamælingar: Rakamælingar eru framkvæmdar með snertimælum sem gefa vísbendingu um rakastig en ekki nákvæmt raungildi. Þær eru notaðar til að finna svæði sem krefjast frekari athugunar.</p>
+                <p>Upplýsingagjöf verkkaupa: Árangur skoðunar byggir á þeim upplýsingum sem liggja fyrir. Verkkaupa er skylt að upplýsa skoðunarmann um alla þá fyrri leka, viðgerðir eða aðra ágalla sem honum er kunnugt um.</p>
+                <p><strong>3. Niðurstöður og skýrslugerð</strong></p>
+                <p>Trúnaður: Allar niðurstöður og skýrslur eru trúnaðarmál milli Húsrýni og verkkaupa. Gögn eru ekki afhent þriðja aðila nema með skriflegu leyfi verkkaupa.</p>
+                <p>Eignarhald: Öll gögn sem Húsrýni aflar við skoðun eru eign fyrirtækisins og eru geymd í samræmi við lög um persónuvernd.</p>
+                <p>Ábyrgð: Skýrsla Húsrýni er byggð á sjónrænni athugun og þeim upplýsingum sem voru aðgengilegar á skoðunardegi. Húsrýni getur ekki borið ábyrgð á földum göllum sem ekki var unnt að greina við slíka skoðun. Öll hugsanleg skaðabótaábyrgð Húsrýni ehf. og starfsmanna þess gagnvart verkkaupa eða þriðja aðila takmarkast við þá fjárhæð sem greidd var fyrir þjónustuna.</p>
+                <p><strong>4. Tímabókanir og afbókanir</strong></p>
+                <p>Staðfesting: Tímabókun telst staðfest þegar verkkaupi hefur fengið staðfestingarpóst frá Húsrýni.</p>
+                <p>Afbókunarregla: Afbóka þarf pantaða þjónustu með að lágmarki 48 klukkustunda fyrirvara fyrir áætlaðan skoðunartíma. Afbókun skal berast með tölvupósti. Ef afbókað er með skemmri fyrirvara áskilur Húsrýni sér rétt til að innheimta 50% af umsömdu skoðunargjaldi.</p>
+                <p><strong>5. Greiðslur</strong></p>
+                <p>Gjalddagi: Reikningur er gefinn út að skoðun lokinni og er gjalddagi við útgáfu reiknings.</p>
+                <p>Afhending gagna: Skýrslur og önnur gögn eru ekki afhent fyrr en greiðsla hefur að fullu borist Húsrýni.</p>
+                <p>Verð: Öll verð á heimasíðu eru með virðisaukaskatti. Húsrýni áskilur sér rétt til að breyta verðum án fyrirvara, en staðfest verð við pöntun gildir fyrir viðkomandi verk.</p>
+            </div>
+            <button id="close-modal-btn" class="mt-4 w-full bg-indigo-600 text-white font-bold py-2 rounded-md hover:bg-indigo-700 transition">Loka</button>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script>
+        // Farsíma valmynd
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+        
+        // Verkbeiðni form
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(contactForm);
+            
+            fetch("/", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams(formData).toString(),
+            }).then(() => {
+                const formFeedback = document.getElementById('form-feedback');
+                formFeedback.innerHTML = '<p class="text-green-600 font-bold text-center">Takk fyrir! Verkbeiðni hefur verið móttekin. Við höfum samband innan skamms.</p>';
+                contactForm.reset(); // Hreinsa formið eftir sendingu
+            }).catch((error) => {
+                const formFeedback = document.getElementById('form-feedback');
+                formFeedback.innerHTML = `<p class="text-red-600 font-bold text-center">Villa kom upp: ${error}</p>`;
+            });
+        });
+
+        // Velja þjónustu úr verðskrá og uppfæra verkbeiðnaformið
+        const priceButtons = document.querySelectorAll('.price-btn');
+        const serviceDropdown = document.getElementById('service');
+        priceButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                serviceDropdown.value = this.dataset.service;
+                document.getElementById('samband').scrollIntoView({ behavior: 'smooth' }); // Skruna niður að forminu
+            });
+        });
+
+        // Skilmála gluggi (modal)
+        const termsModal = document.getElementById('terms-modal');
+        const termsLink = document.getElementById('terms-link');
+        const footerTermsLink = document.getElementById('footer-terms-link');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        
+        function showTerms(e) {
+            e.preventDefault();
+            termsModal.classList.remove('hidden');
+        }
+        function closeTerms() {
+            termsModal.classList.add('hidden');
+        }
+        termsLink.addEventListener('click', showTerms);
+        footerTermsLink.addEventListener('click', showTerms);
+        closeModalBtn.addEventListener('click', closeTerms);
+        termsModal.addEventListener('click', function(e) {
+            if (e.target === termsModal) {
+                closeTerms();
+            }
+        });
+
+        // Sýna/fela "Annað" textareit í verkbeiðni
+        const clientTypeRadios = document.querySelectorAll('input[name="client_type"]');
+        const otherClientTypeWrapper = document.getElementById('other-client-type-wrapper');
+        
+        clientTypeRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'Annað') {
+                    otherClientTypeWrapper.classList.remove('hidden');
+                } else {
+                    otherClientTypeWrapper.classList.add('hidden');
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
